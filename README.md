@@ -9,6 +9,18 @@ Atlas Services is the independently hosted service registry and API provider for
 
 The public API reads the Lovable Cloud service registry. It returns active services and categories only; services and their operational status are not hard-coded in Atlas Search.
 
+## Website pages
+
+The Render-hosted site includes these service pages:
+
+- `/services` — live catalog and category filters.
+- `/status` — registry-reported status for active services.
+- `/api-docs` — browser-readable endpoint guide and OpenAPI link.
+- `/tools/url-inspector`, `/tools/text-studio`, `/tools/json-toolkit` — local browser tools.
+- `/tools/connection-check` — a real request to the Atlas health endpoint and measured browser round-trip.
+
+The registered URL Inspector, Text Studio, JSON Toolkit, Connection Check, and API documentation links resolve on the Render host. Old hostnames stored in registry seed records are rewritten to the configured Render origin when returned by the service registry; the managed database migration is not modified.
+
 ## API contract
 
 Successful requests return `{ "data": ..., "meta": ... }`. Errors return `{ "error": { "code": "...", "message": "..." }, "meta": ... }`. Metadata includes `apiVersion`, `requestId`, and `timestamp`. Public reads require no API key.
@@ -22,7 +34,7 @@ Successful requests return `{ "data": ..., "meta": ... }`. Errors return `{ "err
 | GET    | `/integration`   | Atlas Search integration metadata, endpoints, and allowed CORS origin.        |
 | GET    | `/documentation` | OpenAPI 3.1 document for this API version.                                    |
 
-`OPTIONS` is supported for browser preflight. CORS allows the exact origin `https://web-atlas.lovable.app`; other origins do not receive `Access-Control-Allow-Origin`. Public endpoints are read-only and use short-lived public caching where appropriate. Legacy endpoints under `/api/public/v1/` remain available for existing clients.
+`OPTIONS` is supported for browser preflight. CORS allows the exact origins `https://web-atlas.lovable.app` and `https://services-atlas.onrender.com`. Other origins do not receive `Access-Control-Allow-Origin`. Public endpoints are read-only and use short-lived public caching where appropriate. Legacy endpoints under `/api/public/v1/` remain available for existing clients.
 
 ### Example: list services
 
@@ -104,7 +116,7 @@ export async function getAtlasServices() {
 }
 ```
 
-Render `service.name`, `service.description`, `service.category`, `service.url`, and `service.status` from the returned array. For an individual service call `/services/${encodeURIComponent(idOrSlug)}`. Check `/health` to distinguish a registry outage from an empty catalog. The API's CORS allowlist is configured for the Atlas Search production origin.
+Render `service.name`, `service.description`, `service.category`, `service.url`, and `service.status` from the returned array. For an individual service call `/services/${encodeURIComponent(idOrSlug)}`. Check `/health` to distinguish a registry outage from an empty catalog. The API's CORS allowlist includes the Atlas Search and Atlas Services production origins.
 
 The browser timeout above limits the consumer's wait. Registry-to-database requests also have an 8-second timeout. Browser CORS is not an API access-control mechanism; public catalog data is intentionally public. Keep registration credentials server-side and never put them in `VITE_*` variables.
 
@@ -133,7 +145,7 @@ Install dependencies with `bun install`, then run:
 
 The repository includes a Render Blueprint (`render.yaml`) and a multi-stage `Dockerfile`. Connect the repository in Render and create a Blueprint instance; Render builds the Node-server Nitro output and runs it with Node 22. The Blueprint health check uses `/api/v1/integration` so a temporary database outage does not cause Render to restart a healthy web process.
 
-Set the prompted `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ATLAS_SERVICES_API_KEY` environment values in Render. The service-role key and registration key remain runtime secrets and are excluded from the Docker build context. The API is then available at `https://services-atlas.onrender.com/api/v1`. If you attach a custom domain or Render assigns another hostname, update the `VITE_ATLAS_SERVICES_URL` Docker build argument in `render.yaml` and the `VITE_ATLAS_SERVICES_API_URL` variable in Atlas Search, then redeploy both sites independently.
+Set the prompted `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ATLAS_SERVICES_API_KEY` environment values in Render. The service-role key and registration key remain runtime secrets and are excluded from the Docker build context. The API is then available at `https://services-atlas.onrender.com/api/v1`. If you attach a custom domain or Render assigns another hostname, update the `VITE_ATLAS_SERVICES_URL` Docker build argument and runtime variable in `render.yaml` and the `VITE_ATLAS_SERVICES_API_URL` variable in Atlas Search, then redeploy both sites independently.
 
 Render's web-service configuration here does not provide a shared request-rate limiter. Put a rate-limiting proxy in front of the service or add a shared rate-limit store before treating the public API as production-hardened. The API's database calls have an 8-second timeout; Atlas Search should also use a request timeout as shown above.
 

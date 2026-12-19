@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as ErrorRouteImport } from './routes/error'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as HelpRouteImport } from './routes/help'
@@ -22,12 +23,15 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnavailableRouteImport } from './routes/unavailable'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as ToolsSlugRouteImport } from './routes/tools/$slug'
 import { Route as ApiV1DocumentationRouteImport } from './routes/api/v1/documentation'
 import { Route as ApiV1HealthRouteImport } from './routes/api/v1/health'
 import { Route as ApiV1IntegrationRouteImport } from './routes/api/v1/integration'
@@ -55,6 +59,11 @@ const AboutRoute = AboutRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDocsRoute = ApiDocsRouteImport.update({
+  id: '/api-docs',
+  path: '/api-docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ErrorRoute = ErrorRouteImport.update({
@@ -107,6 +116,11 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -122,6 +136,11 @@ const SignUpRoute = SignUpRouteImport.update({
   path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -135,6 +154,11 @@ const UnavailableRoute = UnavailableRouteImport.update({
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
   path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsSlugRoute = ToolsSlugRouteImport.update({
+  id: '/tools/$slug',
+  path: '/tools/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1DocumentationRoute = ApiV1DocumentationRouteImport.update({
@@ -209,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/api-docs': typeof ApiDocsRoute
   '/error': typeof ErrorRoute
   '/feedback': typeof FeedbackRoute
   '/help': typeof HelpRoute
@@ -219,12 +244,15 @@ export interface FileRoutesByFullPath {
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/tools/$slug': typeof ToolsSlugRoute
   '/api/v1/documentation': typeof ApiV1DocumentationRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/integration': typeof ApiV1IntegrationRoute
@@ -243,6 +271,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/api-docs': typeof ApiDocsRoute
   '/error': typeof ErrorRoute
   '/feedback': typeof FeedbackRoute
   '/help': typeof HelpRoute
@@ -253,12 +282,15 @@ export interface FileRoutesByTo {
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/tools/$slug': typeof ToolsSlugRoute
   '/api/v1/documentation': typeof ApiV1DocumentationRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/integration': typeof ApiV1IntegrationRoute
@@ -278,6 +310,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
+  '/api-docs': typeof ApiDocsRoute
   '/error': typeof ErrorRoute
   '/feedback': typeof FeedbackRoute
   '/help': typeof HelpRoute
@@ -288,12 +321,15 @@ export interface FileRoutesById {
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
   '/sign-in': typeof SignInRoute
   '/sign-up': typeof SignUpRoute
+  '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/tools/$slug': typeof ToolsSlugRoute
   '/api/v1/documentation': typeof ApiV1DocumentationRoute
   '/api/v1/health': typeof ApiV1HealthRoute
   '/api/v1/integration': typeof ApiV1IntegrationRoute
@@ -314,6 +350,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/api-docs'
     | '/error'
     | '/feedback'
     | '/help'
@@ -324,12 +361,15 @@ export interface FileRouteTypes {
     | '/research'
     | '/reset-password'
     | '/search'
+    | '/services'
     | '/settings'
     | '/sign-in'
     | '/sign-up'
+    | '/status'
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/tools/$slug'
     | '/api/v1/documentation'
     | '/api/v1/health'
     | '/api/v1/integration'
@@ -348,6 +388,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/api-docs'
     | '/error'
     | '/feedback'
     | '/help'
@@ -358,12 +399,15 @@ export interface FileRouteTypes {
     | '/research'
     | '/reset-password'
     | '/search'
+    | '/services'
     | '/settings'
     | '/sign-in'
     | '/sign-up'
+    | '/status'
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/tools/$slug'
     | '/api/v1/documentation'
     | '/api/v1/health'
     | '/api/v1/integration'
@@ -382,6 +426,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
+    | '/api-docs'
     | '/error'
     | '/feedback'
     | '/help'
@@ -392,12 +437,15 @@ export interface FileRouteTypes {
     | '/research'
     | '/reset-password'
     | '/search'
+    | '/services'
     | '/settings'
     | '/sign-in'
     | '/sign-up'
+    | '/status'
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/tools/$slug'
     | '/api/v1/documentation'
     | '/api/v1/health'
     | '/api/v1/integration'
@@ -417,6 +465,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
+  ApiDocsRoute: typeof ApiDocsRoute
   ErrorRoute: typeof ErrorRoute
   FeedbackRoute: typeof FeedbackRoute
   HelpRoute: typeof HelpRoute
@@ -427,12 +476,15 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
+  ServicesRoute: typeof ServicesRoute
   SettingsRoute: typeof SettingsRoute
   SignInRoute: typeof SignInRoute
   SignUpRoute: typeof SignUpRoute
+  StatusRoute: typeof StatusRoute
   TermsRoute: typeof TermsRoute
   UnavailableRoute: typeof UnavailableRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ToolsSlugRoute: typeof ToolsSlugRoute
   ApiV1DocumentationRoute: typeof ApiV1DocumentationRoute
   ApiV1HealthRoute: typeof ApiV1HealthRoute
   ApiV1IntegrationRoute: typeof ApiV1IntegrationRoute
@@ -467,6 +519,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api-docs': {
+      id: '/api-docs'
+      path: '/api-docs'
+      fullPath: '/api-docs'
+      preLoaderRoute: typeof ApiDocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/error': {
@@ -539,6 +598,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -560,6 +626,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -579,6 +652,13 @@ declare module '@tanstack/react-router' {
       path: '/verify-email'
       fullPath: '/verify-email'
       preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/$slug': {
+      id: '/tools/$slug'
+      path: '/tools/$slug'
+      fullPath: '/tools/$slug'
+      preLoaderRoute: typeof ToolsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/documentation': {
@@ -702,6 +782,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
+  ApiDocsRoute: ApiDocsRoute,
   ErrorRoute: ErrorRoute,
   FeedbackRoute: FeedbackRoute,
   HelpRoute: HelpRoute,
@@ -712,12 +793,15 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
+  ServicesRoute: ServicesRoute,
   SettingsRoute: SettingsRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
+  StatusRoute: StatusRoute,
   TermsRoute: TermsRoute,
   UnavailableRoute: UnavailableRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ToolsSlugRoute: ToolsSlugRoute,
   ApiV1DocumentationRoute: ApiV1DocumentationRoute,
   ApiV1HealthRoute: ApiV1HealthRoute,
   ApiV1IntegrationRoute: ApiV1IntegrationRoute,

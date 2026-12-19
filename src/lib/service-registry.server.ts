@@ -8,6 +8,8 @@ import type {
   ServiceStatus,
 } from "./service-types";
 import { serviceStatuses } from "./service-types";
+import { getCanonicalServiceUrl } from "./service-url";
+import { ATLAS_SERVICES_URL } from "./ecosystem";
 
 type ServiceRow = Database["public"]["Tables"]["services"]["Row"];
 type CategoryRow = Database["public"]["Tables"]["service_categories"]["Row"];
@@ -71,7 +73,7 @@ export function toServiceDefinition(row: ServiceRow, categoryRow: CategoryRow): 
     name: row.name,
     tagline: row.tagline,
     description: row.description,
-    url: row.url,
+    url: getCanonicalServiceUrl(row.url, ATLAS_SERVICES_URL),
     version: row.version,
     status: toStatus(row.status),
     capabilities: row.capabilities,

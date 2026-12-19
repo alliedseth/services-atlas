@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { apiOptions, apiSuccess } from "@/lib/api-response.server";
-import { ATLAS_SEARCH_URL, ATLAS_V1_API_BASE_URL } from "@/lib/ecosystem";
+import { ATLAS_ALLOWED_ORIGINS, ATLAS_SEARCH_URL, ATLAS_V1_API_BASE_URL } from "@/lib/ecosystem";
 
 export const Route = createFileRoute("/api/v1/integration")({
   server: {
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/api/v1/integration")({
               integration: `${ATLAS_V1_API_BASE_URL}/integration`,
               documentation: `${ATLAS_V1_API_BASE_URL}/documentation`,
             },
-            cors: { allowedOrigins: [ATLAS_SEARCH_URL], methods: ["GET", "OPTIONS"] },
+            cors: { allowedOrigins: ATLAS_ALLOWED_ORIGINS, methods: ["GET", "OPTIONS"] },
           },
           { cache: "public" },
         ),

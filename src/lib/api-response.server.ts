@@ -1,4 +1,4 @@
-import { ATLAS_SEARCH_URL } from "./ecosystem";
+import { ATLAS_ALLOWED_ORIGINS } from "./ecosystem";
 
 interface ApiEnvelopeMeta {
   apiVersion: "v1";
@@ -17,8 +17,9 @@ function responseHeaders(request: Request, methods: string, cache: "no-store" | 
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   });
-  if (request.headers.get("Origin") === ATLAS_SEARCH_URL) {
-    headers.set("Access-Control-Allow-Origin", ATLAS_SEARCH_URL);
+  const origin = request.headers.get("Origin");
+  if (origin && ATLAS_ALLOWED_ORIGINS.includes(origin)) {
+    headers.set("Access-Control-Allow-Origin", origin);
   }
   return headers;
 }
