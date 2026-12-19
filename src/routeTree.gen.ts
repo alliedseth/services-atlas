@@ -28,11 +28,17 @@ import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnavailableRouteImport } from './routes/unavailable'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as ApiV1DocumentationRouteImport } from './routes/api/v1/documentation'
+import { Route as ApiV1HealthRouteImport } from './routes/api/v1/health'
+import { Route as ApiV1IntegrationRouteImport } from './routes/api/v1/integration'
+import { Route as ApiV1ServicesRouteImport } from './routes/api/v1/services'
+import { Route as ApiV1StatusRouteImport } from './routes/api/v1/status'
 import { Route as ApiPublicV1CategoriesRouteImport } from './routes/api/public/v1/categories'
 import { Route as ApiPublicV1HealthRouteImport } from './routes/api/public/v1/health'
 import { Route as ApiPublicV1OpenapiDotjsonRouteImport } from './routes/api/public/v1/openapi[.]json'
 import { Route as ApiPublicV1ServicesRouteImport } from './routes/api/public/v1/services'
 import { Route as ApiPublicV1StatusRouteImport } from './routes/api/public/v1/status'
+import { Route as ApiV1ServicesIdRouteImport } from './routes/api/v1/services.$id'
 import { Route as ApiPublicV1AvailabilitySlugRouteImport } from './routes/api/public/v1/availability.$slug'
 import { Route as ApiPublicV1ServicesSlugRouteImport } from './routes/api/public/v1/services.$slug'
 
@@ -131,6 +137,31 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1DocumentationRoute = ApiV1DocumentationRouteImport.update({
+  id: '/api/v1/documentation',
+  path: '/api/v1/documentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1HealthRoute = ApiV1HealthRouteImport.update({
+  id: '/api/v1/health',
+  path: '/api/v1/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1IntegrationRoute = ApiV1IntegrationRouteImport.update({
+  id: '/api/v1/integration',
+  path: '/api/v1/integration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ServicesRoute = ApiV1ServicesRouteImport.update({
+  id: '/api/v1/services',
+  path: '/api/v1/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1StatusRoute = ApiV1StatusRouteImport.update({
+  id: '/api/v1/status',
+  path: '/api/v1/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicV1CategoriesRoute = ApiPublicV1CategoriesRouteImport.update({
   id: '/api/public/v1/categories',
   path: '/api/public/v1/categories',
@@ -156,6 +187,11 @@ const ApiPublicV1StatusRoute = ApiPublicV1StatusRouteImport.update({
   id: '/api/public/v1/status',
   path: '/api/public/v1/status',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ServicesIdRoute = ApiV1ServicesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiV1ServicesRoute,
 } as any)
 const ApiPublicV1AvailabilitySlugRoute =
   ApiPublicV1AvailabilitySlugRouteImport.update({
@@ -189,11 +225,17 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/v1/documentation': typeof ApiV1DocumentationRoute
+  '/api/v1/health': typeof ApiV1HealthRoute
+  '/api/v1/integration': typeof ApiV1IntegrationRoute
+  '/api/v1/services': typeof ApiV1ServicesRouteWithChildren
+  '/api/v1/status': typeof ApiV1StatusRoute
   '/api/public/v1/categories': typeof ApiPublicV1CategoriesRoute
   '/api/public/v1/health': typeof ApiPublicV1HealthRoute
   '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
   '/api/public/v1/services': typeof ApiPublicV1ServicesRouteWithChildren
   '/api/public/v1/status': typeof ApiPublicV1StatusRoute
+  '/api/v1/services/$id': typeof ApiV1ServicesIdRoute
   '/api/public/v1/availability/$slug': typeof ApiPublicV1AvailabilitySlugRoute
   '/api/public/v1/services/$slug': typeof ApiPublicV1ServicesSlugRoute
 }
@@ -217,11 +259,17 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/v1/documentation': typeof ApiV1DocumentationRoute
+  '/api/v1/health': typeof ApiV1HealthRoute
+  '/api/v1/integration': typeof ApiV1IntegrationRoute
+  '/api/v1/services': typeof ApiV1ServicesRouteWithChildren
+  '/api/v1/status': typeof ApiV1StatusRoute
   '/api/public/v1/categories': typeof ApiPublicV1CategoriesRoute
   '/api/public/v1/health': typeof ApiPublicV1HealthRoute
   '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
   '/api/public/v1/services': typeof ApiPublicV1ServicesRouteWithChildren
   '/api/public/v1/status': typeof ApiPublicV1StatusRoute
+  '/api/v1/services/$id': typeof ApiV1ServicesIdRoute
   '/api/public/v1/availability/$slug': typeof ApiPublicV1AvailabilitySlugRoute
   '/api/public/v1/services/$slug': typeof ApiPublicV1ServicesSlugRoute
 }
@@ -246,11 +294,17 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/v1/documentation': typeof ApiV1DocumentationRoute
+  '/api/v1/health': typeof ApiV1HealthRoute
+  '/api/v1/integration': typeof ApiV1IntegrationRoute
+  '/api/v1/services': typeof ApiV1ServicesRouteWithChildren
+  '/api/v1/status': typeof ApiV1StatusRoute
   '/api/public/v1/categories': typeof ApiPublicV1CategoriesRoute
   '/api/public/v1/health': typeof ApiPublicV1HealthRoute
   '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
   '/api/public/v1/services': typeof ApiPublicV1ServicesRouteWithChildren
   '/api/public/v1/status': typeof ApiPublicV1StatusRoute
+  '/api/v1/services/$id': typeof ApiV1ServicesIdRoute
   '/api/public/v1/availability/$slug': typeof ApiPublicV1AvailabilitySlugRoute
   '/api/public/v1/services/$slug': typeof ApiPublicV1ServicesSlugRoute
 }
@@ -276,11 +330,17 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/api/v1/documentation'
+    | '/api/v1/health'
+    | '/api/v1/integration'
+    | '/api/v1/services'
+    | '/api/v1/status'
     | '/api/public/v1/categories'
     | '/api/public/v1/health'
     | '/api/public/v1/openapi.json'
     | '/api/public/v1/services'
     | '/api/public/v1/status'
+    | '/api/v1/services/$id'
     | '/api/public/v1/availability/$slug'
     | '/api/public/v1/services/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -304,11 +364,17 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/api/v1/documentation'
+    | '/api/v1/health'
+    | '/api/v1/integration'
+    | '/api/v1/services'
+    | '/api/v1/status'
     | '/api/public/v1/categories'
     | '/api/public/v1/health'
     | '/api/public/v1/openapi.json'
     | '/api/public/v1/services'
     | '/api/public/v1/status'
+    | '/api/v1/services/$id'
     | '/api/public/v1/availability/$slug'
     | '/api/public/v1/services/$slug'
   id:
@@ -332,11 +398,17 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/api/v1/documentation'
+    | '/api/v1/health'
+    | '/api/v1/integration'
+    | '/api/v1/services'
+    | '/api/v1/status'
     | '/api/public/v1/categories'
     | '/api/public/v1/health'
     | '/api/public/v1/openapi.json'
     | '/api/public/v1/services'
     | '/api/public/v1/status'
+    | '/api/v1/services/$id'
     | '/api/public/v1/availability/$slug'
     | '/api/public/v1/services/$slug'
   fileRoutesById: FileRoutesById
@@ -361,6 +433,11 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   UnavailableRoute: typeof UnavailableRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ApiV1DocumentationRoute: typeof ApiV1DocumentationRoute
+  ApiV1HealthRoute: typeof ApiV1HealthRoute
+  ApiV1IntegrationRoute: typeof ApiV1IntegrationRoute
+  ApiV1ServicesRoute: typeof ApiV1ServicesRouteWithChildren
+  ApiV1StatusRoute: typeof ApiV1StatusRoute
   ApiPublicV1CategoriesRoute: typeof ApiPublicV1CategoriesRoute
   ApiPublicV1HealthRoute: typeof ApiPublicV1HealthRoute
   ApiPublicV1OpenapiDotjsonRoute: typeof ApiPublicV1OpenapiDotjsonRoute
@@ -504,6 +581,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/documentation': {
+      id: '/api/v1/documentation'
+      path: '/api/v1/documentation'
+      fullPath: '/api/v1/documentation'
+      preLoaderRoute: typeof ApiV1DocumentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/health': {
+      id: '/api/v1/health'
+      path: '/api/v1/health'
+      fullPath: '/api/v1/health'
+      preLoaderRoute: typeof ApiV1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/integration': {
+      id: '/api/v1/integration'
+      path: '/api/v1/integration'
+      fullPath: '/api/v1/integration'
+      preLoaderRoute: typeof ApiV1IntegrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/services': {
+      id: '/api/v1/services'
+      path: '/api/v1/services'
+      fullPath: '/api/v1/services'
+      preLoaderRoute: typeof ApiV1ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/status': {
+      id: '/api/v1/status'
+      path: '/api/v1/status'
+      fullPath: '/api/v1/status'
+      preLoaderRoute: typeof ApiV1StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/categories': {
       id: '/api/public/v1/categories'
       path: '/api/public/v1/categories'
@@ -539,6 +651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/services/$id': {
+      id: '/api/v1/services/$id'
+      path: '/$id'
+      fullPath: '/api/v1/services/$id'
+      preLoaderRoute: typeof ApiV1ServicesIdRouteImport
+      parentRoute: typeof ApiV1ServicesRoute
+    }
     '/api/public/v1/availability/$slug': {
       id: '/api/public/v1/availability/$slug'
       path: '/api/public/v1/availability/$slug'
@@ -555,6 +674,18 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface ApiV1ServicesRouteChildren {
+  ApiV1ServicesIdRoute: typeof ApiV1ServicesIdRoute
+}
+
+const ApiV1ServicesRouteChildren: ApiV1ServicesRouteChildren = {
+  ApiV1ServicesIdRoute: ApiV1ServicesIdRoute,
+}
+
+const ApiV1ServicesRouteWithChildren = ApiV1ServicesRoute._addFileChildren(
+  ApiV1ServicesRouteChildren,
+)
 
 interface ApiPublicV1ServicesRouteChildren {
   ApiPublicV1ServicesSlugRoute: typeof ApiPublicV1ServicesSlugRoute
@@ -587,6 +718,11 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   UnavailableRoute: UnavailableRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ApiV1DocumentationRoute: ApiV1DocumentationRoute,
+  ApiV1HealthRoute: ApiV1HealthRoute,
+  ApiV1IntegrationRoute: ApiV1IntegrationRoute,
+  ApiV1ServicesRoute: ApiV1ServicesRouteWithChildren,
+  ApiV1StatusRoute: ApiV1StatusRoute,
   ApiPublicV1CategoriesRoute: ApiPublicV1CategoriesRoute,
   ApiPublicV1HealthRoute: ApiPublicV1HealthRoute,
   ApiPublicV1OpenapiDotjsonRoute: ApiPublicV1OpenapiDotjsonRoute,

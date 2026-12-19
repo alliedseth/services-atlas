@@ -1,6 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
-import type { RegistrySnapshot, ServiceCategory, ServiceDefinition, ServiceMetadata, ServiceStatus } from "./service-types";
+import type {
+  RegistrySnapshot,
+  ServiceCategory,
+  ServiceDefinition,
+  ServiceMetadata,
+  ServiceStatus,
+} from "./service-types";
 import { serviceStatuses } from "./service-types";
 
 type ServiceRow = Database["public"]["Tables"]["services"]["Row"];
@@ -20,7 +26,9 @@ function createPublicRegistryClient() {
           headers.delete("Authorization");
         }
         headers.set("apikey", key);
-        return fetch(input, { ...init, headers });
+        const timeoutSignal = AbortSignal.timeout(8_000);
+        const signal = init?.signal ? AbortSignal.any([init.signal, timeoutSignal]) : timeoutSignal;
+        return fetch(input, { ...init, headers, signal });
       },
     },
   });
@@ -40,7 +48,12 @@ function toMetadata(value: Json): ServiceMetadata {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   const metadata: ServiceMetadata = {};
   for (const [key, item] of Object.entries(value)) {
-    if (item === null || typeof item === "string" || typeof item === "number" || typeof item === "boolean") {
+    if (
+      item === null ||
+      typeof item === "string" ||
+      typeof item === "number" ||
+      typeof item === "boolean"
+    ) {
       metadata[key] = item;
     }
   }
@@ -71,7 +84,7 @@ export function toServiceDefinition(row: ServiceRow, categoryRow: CategoryRow): 
 export async function fetchRegistry(): Promise<RegistrySnapshot> {
   const supabase = createPublicRegistryClient();
   const [servicesResult, categoriesResult] = await Promise.all([
-    supabase.from("services").select("*").order("sort_order").order("slug"),
+    supabase.from("services").select("*").eq("is_active", true).order("sort_order").order("slug"),
     supabase.from("service_categories").select("*").order("sort_order").order("slug"),
   ]);
 
