@@ -28,6 +28,13 @@ import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnavailableRouteImport } from './routes/unavailable'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as ApiPublicV1CategoriesRouteImport } from './routes/api/public/v1/categories'
+import { Route as ApiPublicV1HealthRouteImport } from './routes/api/public/v1/health'
+import { Route as ApiPublicV1OpenapiDotjsonRouteImport } from './routes/api/public/v1/openapi[.]json'
+import { Route as ApiPublicV1ServicesRouteImport } from './routes/api/public/v1/services'
+import { Route as ApiPublicV1StatusRouteImport } from './routes/api/public/v1/status'
+import { Route as ApiPublicV1AvailabilitySlugRouteImport } from './routes/api/public/v1/availability.$slug'
+import { Route as ApiPublicV1ServicesSlugRouteImport } from './routes/api/public/v1/services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -124,6 +131,43 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicV1CategoriesRoute = ApiPublicV1CategoriesRouteImport.update({
+  id: '/api/public/v1/categories',
+  path: '/api/public/v1/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1HealthRoute = ApiPublicV1HealthRouteImport.update({
+  id: '/api/public/v1/health',
+  path: '/api/public/v1/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1OpenapiDotjsonRoute =
+  ApiPublicV1OpenapiDotjsonRouteImport.update({
+    id: '/api/public/v1/openapi.json',
+    path: '/api/public/v1/openapi.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ServicesRoute = ApiPublicV1ServicesRouteImport.update({
+  id: '/api/public/v1/services',
+  path: '/api/public/v1/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1StatusRoute = ApiPublicV1StatusRouteImport.update({
+  id: '/api/public/v1/status',
+  path: '/api/public/v1/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1AvailabilitySlugRoute =
+  ApiPublicV1AvailabilitySlugRouteImport.update({
+    id: '/api/public/v1/availability/$slug',
+    path: '/api/public/v1/availability/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ServicesSlugRoute = ApiPublicV1ServicesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ApiPublicV1ServicesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -145,6 +189,13 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/public/v1/categories': typeof ApiPublicV1CategoriesRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v1/services': typeof ApiPublicV1ServicesRouteWithChildren
+  '/api/public/v1/status': typeof ApiPublicV1StatusRoute
+  '/api/public/v1/availability/$slug': typeof ApiPublicV1AvailabilitySlugRoute
+  '/api/public/v1/services/$slug': typeof ApiPublicV1ServicesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -166,6 +217,13 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/public/v1/categories': typeof ApiPublicV1CategoriesRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v1/services': typeof ApiPublicV1ServicesRouteWithChildren
+  '/api/public/v1/status': typeof ApiPublicV1StatusRoute
+  '/api/public/v1/availability/$slug': typeof ApiPublicV1AvailabilitySlugRoute
+  '/api/public/v1/services/$slug': typeof ApiPublicV1ServicesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -188,6 +246,13 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/unavailable': typeof UnavailableRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/public/v1/categories': typeof ApiPublicV1CategoriesRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v1/services': typeof ApiPublicV1ServicesRouteWithChildren
+  '/api/public/v1/status': typeof ApiPublicV1StatusRoute
+  '/api/public/v1/availability/$slug': typeof ApiPublicV1AvailabilitySlugRoute
+  '/api/public/v1/services/$slug': typeof ApiPublicV1ServicesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -211,6 +276,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/api/public/v1/categories'
+    | '/api/public/v1/health'
+    | '/api/public/v1/openapi.json'
+    | '/api/public/v1/services'
+    | '/api/public/v1/status'
+    | '/api/public/v1/availability/$slug'
+    | '/api/public/v1/services/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -232,6 +304,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/api/public/v1/categories'
+    | '/api/public/v1/health'
+    | '/api/public/v1/openapi.json'
+    | '/api/public/v1/services'
+    | '/api/public/v1/status'
+    | '/api/public/v1/availability/$slug'
+    | '/api/public/v1/services/$slug'
   id:
     | '__root__'
     | '/'
@@ -253,6 +332,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/unavailable'
     | '/verify-email'
+    | '/api/public/v1/categories'
+    | '/api/public/v1/health'
+    | '/api/public/v1/openapi.json'
+    | '/api/public/v1/services'
+    | '/api/public/v1/status'
+    | '/api/public/v1/availability/$slug'
+    | '/api/public/v1/services/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -275,6 +361,12 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   UnavailableRoute: typeof UnavailableRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ApiPublicV1CategoriesRoute: typeof ApiPublicV1CategoriesRoute
+  ApiPublicV1HealthRoute: typeof ApiPublicV1HealthRoute
+  ApiPublicV1OpenapiDotjsonRoute: typeof ApiPublicV1OpenapiDotjsonRoute
+  ApiPublicV1ServicesRoute: typeof ApiPublicV1ServicesRouteWithChildren
+  ApiPublicV1StatusRoute: typeof ApiPublicV1StatusRoute
+  ApiPublicV1AvailabilitySlugRoute: typeof ApiPublicV1AvailabilitySlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -412,8 +504,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/categories': {
+      id: '/api/public/v1/categories'
+      path: '/api/public/v1/categories'
+      fullPath: '/api/public/v1/categories'
+      preLoaderRoute: typeof ApiPublicV1CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/health': {
+      id: '/api/public/v1/health'
+      path: '/api/public/v1/health'
+      fullPath: '/api/public/v1/health'
+      preLoaderRoute: typeof ApiPublicV1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/openapi.json': {
+      id: '/api/public/v1/openapi.json'
+      path: '/api/public/v1/openapi.json'
+      fullPath: '/api/public/v1/openapi.json'
+      preLoaderRoute: typeof ApiPublicV1OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/services': {
+      id: '/api/public/v1/services'
+      path: '/api/public/v1/services'
+      fullPath: '/api/public/v1/services'
+      preLoaderRoute: typeof ApiPublicV1ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/status': {
+      id: '/api/public/v1/status'
+      path: '/api/public/v1/status'
+      fullPath: '/api/public/v1/status'
+      preLoaderRoute: typeof ApiPublicV1StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/availability/$slug': {
+      id: '/api/public/v1/availability/$slug'
+      path: '/api/public/v1/availability/$slug'
+      fullPath: '/api/public/v1/availability/$slug'
+      preLoaderRoute: typeof ApiPublicV1AvailabilitySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/services/$slug': {
+      id: '/api/public/v1/services/$slug'
+      path: '/$slug'
+      fullPath: '/api/public/v1/services/$slug'
+      preLoaderRoute: typeof ApiPublicV1ServicesSlugRouteImport
+      parentRoute: typeof ApiPublicV1ServicesRoute
+    }
   }
 }
+
+interface ApiPublicV1ServicesRouteChildren {
+  ApiPublicV1ServicesSlugRoute: typeof ApiPublicV1ServicesSlugRoute
+}
+
+const ApiPublicV1ServicesRouteChildren: ApiPublicV1ServicesRouteChildren = {
+  ApiPublicV1ServicesSlugRoute: ApiPublicV1ServicesSlugRoute,
+}
+
+const ApiPublicV1ServicesRouteWithChildren =
+  ApiPublicV1ServicesRoute._addFileChildren(ApiPublicV1ServicesRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -435,6 +587,12 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   UnavailableRoute: UnavailableRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ApiPublicV1CategoriesRoute: ApiPublicV1CategoriesRoute,
+  ApiPublicV1HealthRoute: ApiPublicV1HealthRoute,
+  ApiPublicV1OpenapiDotjsonRoute: ApiPublicV1OpenapiDotjsonRoute,
+  ApiPublicV1ServicesRoute: ApiPublicV1ServicesRouteWithChildren,
+  ApiPublicV1StatusRoute: ApiPublicV1StatusRoute,
+  ApiPublicV1AvailabilitySlugRoute: ApiPublicV1AvailabilitySlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

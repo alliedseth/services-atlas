@@ -14,9 +14,14 @@ export function AtlasMark({ className }: { className?: string }) {
 
 export function Brand({ compact = false, className }: { compact?: boolean; className?: string }) {
   return (
-    <Link to="/" aria-label="Atlas Search home" className={cn("inline-flex shrink-0 items-center gap-2.5 rounded-lg", className)}>
+    <Link to="/" aria-label="Atlas Services home" className={cn("inline-flex shrink-0 items-center gap-2.5 rounded-lg", className)}>
       <AtlasMark />
-      {!compact && <span className="font-display text-[1.35rem] font-extrabold tracking-[-0.045em]">atlas<span className="text-primary">.</span></span>}
+      {!compact && (
+        <span className="flex items-center gap-2">
+          <span className="font-display text-[1.35rem] font-extrabold tracking-[-0.045em]">atlas<span className="text-primary">.</span></span>
+          <span className="rounded-md border px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Services</span>
+        </span>
+      )}
     </Link>
   );
 }

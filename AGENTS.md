@@ -31,8 +31,9 @@ use the editor.
 
 ## Architecture
 
-- Keep Phase 1 browser-only: typed service interfaces and isolated fixtures live in `src/lib`, with no server functions, database, crawler, auth, or AI provider calls until frontend review.
-- Centralize cross-page preview state in `src/components/app-provider.tsx`; route components consume its actions rather than owning account, history, preference, or bookmark rules.
-- Put reusable search primitives in `src/components` and vertical result layouts in `src/components/results`; route files stay thin and own URL search validation and metadata.
-- Treat all fixture content as development data: never label it live, trending, verified, or genuinely AI-generated.
+- Atlas Services is the independent API provider; Atlas Search is an external consumer, so shared public endpoints live under `src/routes/api/public/v1/` and use one consistent JSON envelope.
+- Lovable Cloud tables are the service registry source of truth: public reads expose active services and categories, while registry writes require the Atlas Services API key and server-side authorization.
+- Registry mapping and public server reads belong in `src/lib/service-registry.server.ts`; typed DTOs and status calculations stay in client-safe `src/lib/service-types.ts`.
+- Every registered tool must have a real implementation and canonical HTTPS URL; never seed placeholder services, simulated diagnostics, or invented uptime metrics.
+- Browser-tool parsing and transformation rules live in `src/lib/tool-utils.ts` with focused tests; route files remain thin and own URL state and metadata.
 

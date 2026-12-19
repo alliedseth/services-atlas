@@ -1,29 +1,34 @@
-# Welcome to your Lovable project
+# Atlas Services
 
-This project was built with [Lovable](https://lovable.dev).
+Atlas Services is the independent tools and service-discovery companion to Atlas Search.
 
-## Build with Lovable
+- Atlas Search: https://web-atlas.lovable.app/
+- Atlas Services: https://services-atlas.lovable.app/
+- REST API: https://services-atlas.lovable.app/api/public/v1/
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Working services
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+The registry contains only implemented services: URL Inspector, Text Studio, JSON Toolkit, Connection Check, and the Service Discovery API. Browser utilities process their input locally. Connection Check measures a real request to the Atlas health endpoint.
+
+## API
+
+Public GET endpoints use a consistent `{ data, meta }` envelope. Errors use `{ error: { code, message }, meta }`.
+
+- `GET /api/public/v1/services` with optional `category`, `status`, and `q` filters
+- `GET /api/public/v1/services/:slug`
+- `POST /api/public/v1/services` for keyed service registration
+- `GET /api/public/v1/categories`
+- `GET /api/public/v1/status`
+- `GET /api/public/v1/availability/:slug`
+- `GET /api/public/v1/health`
+- `GET /api/public/v1/openapi.json`
+
+Read access is public and CORS-enabled for Atlas Search. Registration requires `Authorization: Bearer $ATLAS_SERVICES_API_KEY`; the same secret must be configured in the Atlas Search deployment for consumer-side registrations.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- `bun run dev` — local app
+- `bun run test` — contract, utility, and routing tests
+- `oj typecheck -b --noEmit` — only when platform typecheck results are unavailable
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Service registry data lives in Lovable Cloud. Public readers can access active services and categories only; keyed server-side registration uses privileged access after authentication.

@@ -40,6 +40,9 @@
   --color-highlight-foreground: var(--highlight-foreground);
   --color-map: var(--map);
   --color-map-line: var(--map-line);
+  --color-terminal: var(--terminal);
+  --color-terminal-foreground: var(--terminal-foreground);
+  --color-terminal-muted: var(--terminal-muted);
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --shadow-search: 0 1px 2px oklch(0.24 0.04 265 / 4%), 0 10px 35px oklch(0.24 0.04 265 / 7%);
@@ -79,6 +82,10 @@
   --highlight-foreground: oklch(0.37 0.09 130);
   --map: oklch(0.96 0.018 156);
   --map-line: oklch(0.87 0.027 157);
+  --terminal: oklch(0.21 0.035 267);
+  --terminal-foreground: oklch(0.95 0.015 160);
+  --terminal-muted: oklch(0.73 0.025 260);
+  --grid-line: oklch(0.9 0.015 260 / 55%);
   color-scheme: light;
 }
 
@@ -112,6 +119,10 @@
   --highlight-foreground: oklch(0.87 0.09 111);
   --map: oklch(0.24 0.035 193);
   --map-line: oklch(0.34 0.045 184);
+  --terminal: oklch(0.14 0.025 267);
+  --terminal-foreground: oklch(0.95 0.015 160);
+  --terminal-muted: oklch(0.7 0.025 260);
+  --grid-line: oklch(0.4 0.025 260 / 32%);
   color-scheme: dark;
 }
 
@@ -149,6 +160,11 @@
     background: var(--color-brand-soft);
     color: var(--color-brand-soft-foreground);
   }
+}
+
+@utility bg-atlas-grid {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 @utility scrollbar-none {

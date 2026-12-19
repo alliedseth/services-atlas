@@ -1,25 +1,32 @@
 import { Link } from "@tanstack/react-router";
-import { AtlasMark } from "./brand";
+import { ArrowUpRight } from "lucide-react";
+import { Brand } from "./brand";
+import { ATLAS_SEARCH_URL } from "@/lib/ecosystem";
 
-const links = [
-  { to: "/about", label: "About" },
-  { to: "/privacy", label: "Privacy" },
-  { to: "/terms", label: "Terms" },
-  { to: "/help", label: "Help & search tips" },
-  { to: "/settings", label: "Settings" },
-  { to: "/feedback", label: "Send feedback" },
-] as const;
-
-export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
+export function SiteFooter() {
   return (
-    <footer className="border-t bg-secondary/45">
-      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground"><AtlasMark className="size-6" /><span>{minimal ? "Atlas Search" : "A more thoughtful way to explore."}</span></div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          {links.map((link) => <Link key={link.to} to={link.to} className="rounded transition-colors hover:text-foreground">{link.label}</Link>)}
-        </nav>
+    <footer className="mt-24 border-t bg-secondary/35">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div>
+          <Brand />
+          <p className="mt-5 max-w-sm text-sm leading-6 text-muted-foreground">Expanding the Atlas ecosystem through useful tools, services and technology.</p>
+        </div>
+        <div>
+          <p className="font-display text-xs font-bold uppercase tracking-[0.16em]">Atlas Services</p>
+          <nav aria-label="Services footer" className="mt-4 grid gap-3 text-sm text-muted-foreground">
+            <Link to="/services" className="w-fit rounded hover:text-foreground">All services</Link>
+            <Link to="/api-docs" className="w-fit rounded hover:text-foreground">API documentation</Link>
+            <Link to="/status" className="w-fit rounded hover:text-foreground">Service status</Link>
+            <Link to="/privacy" className="w-fit rounded hover:text-foreground">Privacy</Link>
+          </nav>
+        </div>
+        <div>
+          <p className="font-display text-xs font-bold uppercase tracking-[0.16em]">Ecosystem</p>
+          <a href={ATLAS_SEARCH_URL} className="mt-4 flex w-fit items-center gap-2 rounded text-sm text-muted-foreground hover:text-foreground">Atlas Search <ArrowUpRight className="size-3.5" /></a>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">Independent sites. Shared standards. A more capable Atlas.</p>
+        </div>
       </div>
-      {!minimal && <div className="border-t px-5 py-3 text-center text-xs text-muted-foreground">Frontend development preview · Sample content is clearly labeled throughout.</div>}
+      <div className="border-t px-5 py-4 text-center text-xs text-muted-foreground">Atlas Services · Real tools, machine-readable discovery, no simulated results.</div>
     </footer>
   );
 }

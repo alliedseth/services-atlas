@@ -1,12 +1,12 @@
-# Atlas Search — Phase 1
+# Atlas Services
 
-- [x] Inspect the project and master prompt; confirm frontend-only scope.
-- [ ] Establish the Atlas design system, typed fixtures, service contracts, and app state.
-- [ ] Build the homepage, global navigation, search, autocomplete, themes, and responsive layouts.
-- [ ] Build all eight search verticals with filters and loading, empty, error, and populated states.
-- [ ] Build AI answers, follow-ups, citations, feedback, and deeper research previews.
-- [ ] Build account, history, library, settings, privacy, support, and system pages.
-- [ ] Test critical frontend rules and review every route and interaction in the browser.
-- [ ] Document Phase 2 API contracts and integration requirements.
+- [x] Establish the Atlas Services identity and independent ecosystem positioning.
+- [x] Create the Lovable Cloud service registry, public read rules, and real initial service records.
+- [ ] Build the versioned discovery, category, metadata, availability, health, and registration APIs.
+- [ ] Build the independent Atlas Services website and service directory.
+- [ ] Implement the URL, text, JSON, and connection tools with real browser behavior.
+- [ ] Add interactive API documentation and current registry status views.
+- [ ] Test the API contracts, utility rules, routes, and desktop/mobile interactions.
+- [ ] Document Atlas Search consumption and shared-key registration setup.
 
-Phase 2 is explicitly out of scope until the frontend is finished and reviewed.
+Atlas Search remains a separate consumer and deployment; no Atlas Search code is changed here.
