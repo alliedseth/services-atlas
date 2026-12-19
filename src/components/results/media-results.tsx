@@ -1,0 +1,36 @@
+import { useState } from "react";
+import { BookOpen, CheckCircle2, Clock3, ExternalLink, Expand, Play, ShoppingBag } from "lucide-react";
+import type { SearchItem } from "@/lib/search-types";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { BookmarkButton } from "./web-results";
+
+export function ImageResults({ items }: { items: SearchItem[] }) {
+  const [selected, setSelected] = useState<SearchItem | null>(null);
+  return <>
+    <div className="columns-2 gap-3 md:columns-3 xl:columns-4">{items.map((item) => <article key={item.id} className="group mb-3 break-inside-avoid overflow-hidden rounded-2xl border bg-card">
+      <button type="button" onClick={() => setSelected(item)} className="relative block w-full overflow-hidden text-left" aria-label={`Preview ${item.title}`}>
+        <img src={item.image} alt={item.imageAlt ?? item.title} loading="lazy" className="w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]" />
+        <span className="absolute inset-0 flex items-end bg-linear-to-t from-foreground/65 to-transparent p-3 opacity-0 transition-opacity group-hover:opacity-100"><span className="flex items-center gap-1.5 text-xs font-medium text-primary-foreground"><Expand className="size-4" />Open preview</span></span>
+      </button>
+      <div className="p-3"><h2 className="line-clamp-2 text-sm font-semibold leading-5">{item.title}</h2><div className="mt-2 flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{item.width} × {item.height}</span><span className="truncate">{item.domain}</span></div></div>
+    </article>)}</div>
+    <Dialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelected(null); }}>
+      <DialogContent className="max-w-5xl overflow-hidden rounded-2xl p-0">
+        {selected && <div className="grid max-h-[88vh] md:grid-cols-[minmax(0,1.5fr)_320px]"><div className="grid min-h-[280px] place-items-center overflow-hidden bg-secondary"><img src={selected.image} alt={selected.imageAlt ?? selected.title} className="max-h-[70vh] w-full object-contain" /></div><div className="overflow-y-auto p-6"><DialogHeader><DialogTitle className="pr-6 text-xl leading-7">{selected.title}</DialogTitle><DialogDescription>Development image fixture · metadata is illustrative.</DialogDescription></DialogHeader><dl className="mt-6 space-y-4 text-sm"><div><dt className="text-muted-foreground">Dimensions</dt><dd className="mt-1 font-medium">{selected.width} × {selected.height} pixels</dd></div><div><dt className="text-muted-foreground">Usage & licensing</dt><dd className="mt-1 font-medium">{selected.license}</dd><dd className="mt-1 text-xs leading-5 text-muted-foreground">Check the source and provider terms before reuse.</dd></div></dl><Button asChild className="mt-6 w-full rounded-full"><a href={selected.url} target="_blank" rel="noreferrer">Visit source page<ExternalLink /></a></Button><div className="mt-3 flex justify-end"><BookmarkButton item={selected} /></div></div></div>}
+      </DialogContent>
+    </Dialog>
+  </>;
+}
+
+export function VideoResults({ items }: { items: SearchItem[] }) {
+  return <div className="grid gap-5">{items.map((item) => <article key={item.id} className="group grid gap-4 sm:grid-cols-[240px_minmax(0,1fr)]"><a href={item.url} target="_blank" rel="noreferrer" className="relative aspect-video overflow-hidden rounded-xl bg-secondary"><img src={item.image} alt={item.imageAlt ?? item.title} loading="lazy" className="size-full object-cover transition-transform group-hover:scale-105" /><span className="absolute inset-0 grid place-items-center bg-foreground/10"><span className="grid size-11 place-items-center rounded-full bg-background/90 text-foreground shadow-md"><Play className="ml-0.5 size-5 fill-current" /></span></span><span className="absolute bottom-2 right-2 rounded-md bg-foreground/80 px-1.5 py-0.5 text-xs font-medium text-background">{item.duration}</span></a><div className="min-w-0"><a href={item.url} target="_blank" rel="noreferrer" className="font-display text-lg font-semibold leading-6 text-primary hover:underline">{item.title}</a><p className="mt-2 text-sm font-medium">{item.source}</p><p className="mt-1 text-xs text-muted-foreground">{item.publishedAt} · {item.domain}</p><p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground">{item.snippet}</p></div><div className="sm:col-start-2"><BookmarkButton item={item} /></div></article>)}</div>;
+}
+
+export function ShoppingResults({ items }: { items: SearchItem[] }) {
+  return <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{items.map((item) => <article key={item.id} className="group flex flex-col overflow-hidden rounded-2xl border bg-card"><a href={item.url} target="_blank" rel="noreferrer" className="aspect-[4/3] overflow-hidden bg-secondary"><img src={item.image} alt={item.imageAlt ?? item.title} loading="lazy" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" /></a><div className="flex flex-1 flex-col p-4"><p className="text-xs font-medium text-muted-foreground">{item.merchant}</p><a href={item.url} target="_blank" rel="noreferrer" className="mt-1.5 font-display text-lg font-semibold leading-6 hover:text-primary">{item.title}</a><p className="mt-3 text-xl font-bold tracking-tight">{item.price}</p><p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground"><CheckCircle2 className="size-3.5 text-success" />{item.availability}</p><div className="mt-auto flex items-center justify-between pt-4"><Button asChild variant="outline" size="sm" className="rounded-full"><a href={item.url} target="_blank" rel="noreferrer"><ShoppingBag />View product</a></Button><BookmarkButton item={item} /></div></div></article>)}</div>;
+}
+
+export function BookResults({ items }: { items: SearchItem[] }) {
+  return <div className="grid gap-4 md:grid-cols-2">{items.map((item) => <article key={item.id} className="flex gap-5 rounded-2xl border bg-card p-5"><a href={item.url} target="_blank" rel="noreferrer" className="w-28 shrink-0 overflow-hidden rounded-lg bg-secondary shadow-md"><img src={item.image} alt={item.imageAlt ?? item.title} loading="lazy" className="aspect-[2/3] size-full object-cover" /></a><div className="min-w-0 flex-1"><BookOpen className="size-4 text-primary" /><a href={item.url} target="_blank" rel="noreferrer" className="mt-2 block font-display text-lg font-bold leading-6 text-primary hover:underline">{item.title}</a><p className="mt-1 text-sm font-medium">{item.authors}</p><p className="mt-2 text-xs leading-5 text-muted-foreground">{item.publication} · {item.year}</p><p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{item.snippet}</p><p className="mt-3 flex items-center gap-1.5 text-xs font-medium"><Clock3 className="size-3.5" />{item.format}</p><div className="mt-3 flex items-center justify-between"><a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Check availability<ExternalLink className="size-3.5" /></a><BookmarkButton item={item} /></div></div></article>)}</div>;
+}

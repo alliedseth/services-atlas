@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep Phase 1 browser-only: typed service interfaces and isolated fixtures live in `src/lib`, with no server functions, database, crawler, auth, or AI provider calls until frontend review.
+- Centralize cross-page preview state in `src/components/app-provider.tsx`; route components consume its actions rather than owning account, history, preference, or bookmark rules.
+- Put reusable search primitives in `src/components` and vertical result layouts in `src/components/results`; route files stay thin and own URL search validation and metadata.
+- Treat all fixture content as development data: never label it live, trending, verified, or genuinely AI-generated.
+
