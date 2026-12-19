@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: services-atlas
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    buildArgs:
+      - key: VITE_ATLAS_SERVICES_URL
+        value: https://services-atlas.onrender.com
+    healthCheckPath: /api/v1/integration
+    autoDeploy: true
+    envVars:
+      - key: VITE_ATLAS_SERVICES_URL
+        value: https://services-atlas.onrender.com
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ATLAS_SERVICES_API_KEY
+        sync: false
